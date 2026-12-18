@@ -19,6 +19,7 @@ description: Створити GitHub Actions matrix за skill ci-matrix.
 ## Перевірки
 
 Перевір структуру workflow та точний склад `matrix.os`. На Windows запускається `ci.cmd`, на Linux/macOS — лише `bash ci.sh` (ніколи `./ci.sh`, оскільки executable bit може бути відсутнім після створення файла на Windows). Переконайся, що `fail-fast: false` і action majors саме `checkout@v5`, `setup-node@v6`, `upload-artifact@v6`. Перевірка поточної платформи не є доказом успішності інших runner-ів.
+Для локальної перевірки Windows CI-скрипту виконай окрему команду `cmd.exe /d /c '.\ci.cmd'`.
 
 ## Повідомлення про помилку
 

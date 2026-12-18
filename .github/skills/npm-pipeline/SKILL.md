@@ -26,6 +26,7 @@
 ## Перевірка
 
 Окремими командами виконай `npm ci`, `npm test`, `npm run build`, `node dist/hello.cjs`. Тести мають пройти з 100% покриттям рядків для `src/calc.js` і `src/greeting.js`; артефакт має вивести точно `Hello World`.
+На Windows додатково перевір увесь CI-скрипт окремою командою `cmd.exe /d /c '.\ci.cmd'`.
 
 Очікувані файли: `package.json`, `package-lock.json`, `jest.config.js`, `tests/calc.spec.js`, `tests/greeting.spec.js`, `tools/pack.js`, `ci.sh`, `ci.cmd`.
 

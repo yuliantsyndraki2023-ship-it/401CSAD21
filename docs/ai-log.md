@@ -31,3 +31,8 @@
 - **Причина:** `./ci.sh` потребує executable bit у Git, якого файл, створений на Windows, може не мати; matrix-стратегія не вимкнула `fail-fast`. Старі action majors виконувалися на Node.js 20.
 - **Виправлення:** Linux/macOS запускають скрипт як `bash ci.sh`, Windows і далі використовує `ci.cmd`; додано `strategy.fail-fast: false`; workflow оновлено на `actions/checkout@v5`, `actions/setup-node@v6`, `actions/upload-artifact@v6`. Skill `ci-matrix`, prompt `create-actions` і prompt `check` оновлено з цими правилами.
 - **Перевірка версій:** перевірено `action.yml` у тегах `actions/checkout@v5`, `actions/setup-node@v6` і `actions/upload-artifact@v6`; кожен задає `runs.using: node24`.
+
+## Інциденти запуску Windows CI у сесіях 6 і 7
+
+- **Помилки:** `cmd /c ci.cmd` не знайшов скрипт через відсутність явного шляху до поточного каталогу. Запуск через PowerShell оператор `& .\ci.cmd` було відхилено, як і спробу використати `Start-Process`.
+- **Виправлення:** задокументовано єдиний перевірений спосіб запуску Windows CI-скрипту: окрема команда `cmd.exe /d /c '.\ci.cmd'`. Цей виклик явно вказує шлях від поточного каталогу та успішно виконав `npm ci`, Jest із 100% покриттям, build і порівняння виводу артефакту.

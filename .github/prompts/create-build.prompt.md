@@ -19,6 +19,7 @@ description: Додати npm, Jest, збирання та CI-скрипти з�
 ## Перевірки
 
 Окремо виконай `npm ci`, `npm test`, `npm run build`, `node dist/hello.cjs`. Переконайся, що Jest пройшов із рядковим покриттям 100% для `src/calc.js` і `src/greeting.js`, а артефакт друкує `Hello World`.
+На Windows повний CI-скрипт запускай окремою командою `cmd.exe /d /c '.\ci.cmd'`.
 
 ## Повідомлення про помилку
 
