@@ -1,0 +1,15 @@
+{
+  "name": "hello",
+  "version": "1.0.0",
+  "description": "A small CommonJS greeting and calculator project",
+  "main": "src/cli.js",
+  "type": "commonjs",
+  "scripts": {
+    "build": "node tools/pack.js",
+    "test": "jest --coverage",
+    "start": "node dist/hello.cjs"
+  },
+  "devDependencies": {
+    "jest": "29.7.0"
+  }
+}
